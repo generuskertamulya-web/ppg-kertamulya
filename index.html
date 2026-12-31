@@ -330,6 +330,14 @@
     </section>
   </main>
 
+  <!-- Modal Lightbox Foto Layar Penuh -->
+  <div id="lightboxModal" onclick="tutupLightbox()" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4">
+    <button type="button" onclick="tutupLightbox()" class="absolute top-4 right-4 bg-white text-slate-900 border-2 border-slate-900 rounded-xl px-3 py-1.5 font-extrabold text-sm shadow-lg">
+      ✕ Tutup
+    </button>
+    <img id="lightboxImg" src="" alt="Foto Fullscreen" onclick="event.stopPropagation()" class="max-w-full max-h-[88vh] object-contain rounded-xl border-2 border-white shadow-2xl" />
+  </div>
+
   <!-- Modal Notifikasi Selesai Daftar -->
   <div id="successModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden flex items-center justify-center p-4">
     <div class="neo-card bg-white rounded-2xl p-6 max-w-sm w-full space-y-4 text-center">
@@ -376,6 +384,17 @@
       auth: null,
       targetRowIndexForPhoto: null
     };
+
+    function bukaLightbox(url) {
+      if (!url) return;
+      document.getElementById('lightboxImg').src = url;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function tutupLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+      document.getElementById('lightboxImg').src = '';
+    }
 
     function renderCheckboxes(containerId, items, name) {
       const el = document.getElementById(containerId);
@@ -481,7 +500,7 @@
       const grid = document.getElementById('fotoPreviewGrid');
       grid.innerHTML = state.fotosBase64.map((src, idx) => `
         <div class="relative border-2 border-slate-900 rounded-xl overflow-hidden bg-white">
-          <img src="${src}" class="w-full h-24 object-cover" />
+          <img src="${src}" onclick="bukaLightbox('${src}')" class="w-full h-24 object-cover cursor-pointer" />
           <button type="button" onclick="hapusFotoForm(${idx})" class="absolute top-1 right-1 bg-red-600 text-white border border-slate-900 rounded-md px-1.5 py-0.5 text-[10px] font-bold">
             Hapus
           </button>
@@ -771,7 +790,6 @@
       }
     }
 
-    // Pengurus: Tambah Foto ke Generus
     function bukaUploadFotoPengurus(rowIndex) {
       state.targetRowIndexForPhoto = rowIndex;
       document.getElementById('adminFotoInput').click();
@@ -806,7 +824,6 @@
       }
     }
 
-    // Pengurus: Hapus 1 Foto dari Generus
     async function hapusFotoPengurus(rowIndex, photoIndex) {
       if (!state.auth) return;
       if (!confirm('Hapus foto ini dari album?')) return;
@@ -849,7 +866,7 @@
           ? `<div class="grid grid-cols-3 gap-1.5 p-2 bg-slate-100 border-b-2 border-slate-900">
               ${fotos.map((url, idx) => `
                 <div class="relative rounded-lg overflow-hidden border border-slate-900 bg-white">
-                  <img src="${url}" alt="${d.nama}" class="w-full h-24 object-cover" />
+                  <img src="${url}" alt="${d.nama}" onclick="bukaLightbox('${url}')" class="w-full h-24 object-cover cursor-pointer" />
                   <button type="button" onclick="hapusFotoPengurus(${d.rowIndex}, ${idx})" class="absolute top-0.5 right-0.5 bg-red-600 text-white text-[9px] font-bold px-1 rounded">
                     ✕
                   </button>
