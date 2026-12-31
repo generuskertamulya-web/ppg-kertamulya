@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PPG Kertamulya — Biodata & Pemetaan Minat Bakat</title>
+  <title>PPG Kertamulya — Biodata & Pemetaan Generus</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -36,6 +36,10 @@
       color: #ffffff;
       box-shadow: 2px 2px 0px #1e293b;
     }
+    .subtab-active {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body class="text-slate-900 min-h-screen flex flex-col">
@@ -65,17 +69,17 @@
     </div>
     <nav class="flex flex-col gap-3">
       <button onclick="switchTab('form')" id="nav-form" class="neo-btn text-left px-4 py-2.5 rounded-xl font-bold bg-[#4d7c5d] text-white">
-        📝 Isi Biodata
+        Isi Biodata
       </button>
       <button onclick="switchTab('album')" id="nav-album" class="neo-btn text-left px-4 py-2.5 rounded-xl font-bold bg-white text-slate-900">
-        📸 Album Usman &amp; Unik
+        Album Usman &amp; Unik
       </button>
       <button onclick="switchTab('rekap')" id="nav-rekap" class="neo-btn text-left px-4 py-2.5 rounded-xl font-bold bg-white text-slate-900">
-        📊 Rekap Data
+        Rekap Desa / Kelompok
       </button>
     </nav>
     <div class="mt-auto pt-4 border-t-2 border-slate-900/20 text-xs text-slate-600">
-      Terhubung ke Google Sheets &amp; Drive<br />
+      Anti-refresh aktif.<br />
       <strong>PPG Kertamulya</strong>
     </div>
   </aside>
@@ -98,27 +102,40 @@
       <form id="biodataForm" class="space-y-5">
         <!-- HALAMAN 1 -->
         <div id="page1" class="neo-card bg-white rounded-2xl p-5 sm:p-6 space-y-4">
-          <h2 class="font-extrabold text-xl border-b-2 border-slate-900 pb-2">Biodata Generus</h2>
-
-          <div>
-            <label class="block text-sm font-bold mb-1">Nama Lengkap *</label>
-            <input type="text" id="nama" required placeholder="Contoh: Ahmad Fauzan" class="neo-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+          <div class="flex items-center justify-between border-b-2 border-slate-900 pb-2">
+            <h2 class="font-extrabold text-xl">Biodata Generus</h2>
+            <button type="button" onclick="resetDraft()" class="text-xs font-bold text-red-600 underline">Bersihkan</button>
           </div>
 
           <div>
-            <label class="block text-sm font-bold mb-1">Kelompok *</label>
-            <select id="kelompok" required class="neo-input w-full rounded-xl px-3.5 py-2.5 text-sm bg-white">
-              <option value="">-- Pilih Kelompok --</option>
-              <option value="Kertajaya">Kertajaya</option>
-              <option value="Ciburuy">Ciburuy</option>
-              <option value="Cikalong">Cikalong</option>
-            </select>
+            <label class="block text-sm font-bold mb-1">Nama Lengkap *</label>
+            <input type="text" id="nama" oninput="simpanDraft()" required placeholder="Contoh: Ahmad Fauzan" class="neo-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-bold mb-1">Jenis Kelamin *</label>
+              <select id="jenisKelamin" onchange="simpanDraft()" required class="neo-input w-full rounded-xl px-3.5 py-2.5 text-sm bg-white">
+                <option value="">-- Pilih --</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-bold mb-1">Kelompok *</label>
+              <select id="kelompok" onchange="simpanDraft()" required class="neo-input w-full rounded-xl px-3.5 py-2.5 text-sm bg-white">
+                <option value="">-- Pilih Kelompok --</option>
+                <option value="Kertajaya">Kertajaya</option>
+                <option value="Ciburuy">Ciburuy</option>
+                <option value="Cikalong">Cikalong</option>
+              </select>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-sm font-bold mb-1">Tanggal Lahir *</label>
-              <input type="date" id="tglLahir" required onchange="hitungUsiaDanKelas()" class="neo-input w-full rounded-xl px-3.5 py-2.5 text-sm bg-white" />
+              <input type="date" id="tglLahir" required onchange="hitungUsiaDanKelas(); simpanDraft();" class="neo-input w-full rounded-xl px-3.5 py-2.5 text-sm bg-white" />
             </div>
             <div>
               <label class="block text-sm font-bold mb-1">Usia (Otomatis)</label>
@@ -129,7 +146,7 @@
           <!-- Pilihan kelas sekolah jika di bawah 18 tahun -->
           <div id="kelasSekolahWrap" class="hidden bg-[#e7f2ea] border-2 border-slate-900 rounded-xl p-3.5">
             <label class="block text-sm font-bold mb-1">Kelas Sekolah Saat Ini *</label>
-            <select id="kelasSekolah" onchange="hitungUsiaDanKelas()" class="neo-input w-full rounded-xl px-3.5 py-2 text-sm bg-white">
+            <select id="kelasSekolah" onchange="hitungUsiaDanKelas(); simpanDraft();" class="neo-input w-full rounded-xl px-3.5 py-2 text-sm bg-white">
               <option value="SMP Kelas 7">SMP Kelas 7</option>
               <option value="SMP Kelas 8">SMP Kelas 8</option>
               <option value="SMP Kelas 9">SMP Kelas 9</option>
@@ -154,11 +171,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-sm font-bold mb-1">No. WA Generus *</label>
-              <input type="tel" id="waGenerus" required placeholder="08xxxxxxxxxx" class="neo-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              <input type="tel" id="waGenerus" oninput="simpanDraft()" required placeholder="08xxxxxxxxxx" class="neo-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
             </div>
             <div>
               <label class="block text-sm font-bold mb-1">No. WA Orang Tua *</label>
-              <input type="tel" id="waOrtu" required placeholder="08xxxxxxxxxx" class="neo-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              <input type="tel" id="waOrtu" oninput="simpanDraft()" required placeholder="08xxxxxxxxxx" class="neo-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
             </div>
           </div>
 
@@ -183,25 +200,22 @@
 
         <!-- HALAMAN 2 -->
         <div id="page2" class="hidden space-y-5">
-          <!-- Hobi Olahraga -->
           <div class="neo-card bg-white rounded-2xl p-5 space-y-3">
-            <h3 class="font-extrabold text-lg border-b-2 border-slate-900 pb-2">⚽ Hobi Olahraga</h3>
+            <h3 class="font-extrabold text-lg border-b-2 border-slate-900 pb-2">Hobi Olahraga</h3>
             <div id="listOlahraga" class="flex flex-wrap gap-2"></div>
-            <input type="text" id="lainnyaOlahraga" placeholder="Lainnya (tulis sendiri, pisahkan dengan koma)..." class="neo-input w-full rounded-xl px-3.5 py-2 text-sm mt-2" />
+            <input type="text" id="lainnyaOlahraga" oninput="simpanDraft()" placeholder="Lainnya (tulis sendiri, pisahkan dengan koma)..." class="neo-input w-full rounded-xl px-3.5 py-2 text-sm mt-2" />
           </div>
 
-          <!-- Hobi Seni -->
           <div class="neo-card bg-white rounded-2xl p-5 space-y-3">
-            <h3 class="font-extrabold text-lg border-b-2 border-slate-900 pb-2">🎨 Hobi Seni</h3>
+            <h3 class="font-extrabold text-lg border-b-2 border-slate-900 pb-2">Hobi Seni</h3>
             <div id="listSeni" class="flex flex-wrap gap-2"></div>
-            <input type="text" id="lainnyaSeni" placeholder="Lainnya (tulis sendiri, pisahkan dengan koma)..." class="neo-input w-full rounded-xl px-3.5 py-2 text-sm mt-2" />
+            <input type="text" id="lainnyaSeni" oninput="simpanDraft()" placeholder="Lainnya (tulis sendiri, pisahkan dengan koma)..." class="neo-input w-full rounded-xl px-3.5 py-2 text-sm mt-2" />
           </div>
 
-          <!-- Keahlian / Skill -->
           <div class="neo-card bg-white rounded-2xl p-5 space-y-3">
-            <h3 class="font-extrabold text-lg border-b-2 border-slate-900 pb-2">🛠️ Keahlian / Skill</h3>
+            <h3 class="font-extrabold text-lg border-b-2 border-slate-900 pb-2">Keahlian / Skill</h3>
             <div id="listKeahlian" class="flex flex-wrap gap-2"></div>
-            <input type="text" id="lainnyaKeahlian" placeholder="Lainnya (tulis sendiri, pisahkan dengan koma)..." class="neo-input w-full rounded-xl px-3.5 py-2 text-sm mt-2" />
+            <input type="text" id="lainnyaKeahlian" oninput="simpanDraft()" placeholder="Lainnya (tulis sendiri, pisahkan dengan koma)..." class="neo-input w-full rounded-xl px-3.5 py-2 text-sm mt-2" />
           </div>
 
           <div class="flex gap-3">
@@ -209,11 +223,35 @@
               ← Kembali
             </button>
             <button type="submit" id="btnSubmit" class="neo-btn flex-[2] bg-[#4d7c5d] text-white font-extrabold py-3 rounded-xl text-sm">
-              💾 Simpan Data
+              Simpan Data
             </button>
           </div>
         </div>
       </form>
+    </section>
+
+    <!-- ==================== PANEL LOGIN PIN (DIPAKAI ALBUM & REKAP) ==================== -->
+    <section id="tab-auth" class="hidden">
+      <div class="neo-card bg-white rounded-2xl p-6 space-y-4 max-w-md mx-auto">
+        <h2 class="font-extrabold text-xl border-b-2 border-slate-900 pb-2">Akses Pengurus</h2>
+        <p class="text-xs text-slate-600">Pilih akses dan masukkan PIN yang diatur oleh PPG Desa di Google Sheets.</p>
+        <div>
+          <label class="block text-sm font-bold mb-1">Pilih Akses</label>
+          <select id="authAkses" class="neo-input w-full rounded-xl px-3.5 py-2.5 text-sm bg-white">
+            <option value="Desa">Desa Kertamulya (Semua Kelompok)</option>
+            <option value="Kertajaya">Kelompok Kertajaya</option>
+            <option value="Ciburuy">Kelompok Ciburuy</option>
+            <option value="Cikalong">Kelompok Cikalong</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-1">PIN Akses</label>
+          <input type="password" id="authPin" inputmode="numeric" placeholder="Masukkan PIN" class="neo-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+        <button type="button" id="btnLoginPin" onclick="verifikasiPin()" class="neo-btn w-full bg-[#4d7c5d] text-white font-extrabold py-2.5 rounded-xl text-sm">
+          Masuk
+        </button>
+      </div>
     </section>
 
     <!-- ==================== TAB 2: ALBUM USMAN & UNIK ==================== -->
@@ -221,41 +259,77 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="font-extrabold text-xl">Album Usman &amp; Unik</h2>
-          <p class="text-xs text-slate-600">Daftar profil &amp; foto khusus usia Pra Nikah.</p>
+          <p id="albumSubtitle" class="text-xs text-slate-600">Daftar profil &amp; foto khusus usia Pra Nikah.</p>
         </div>
-        <button onclick="muatDataServer()" class="neo-btn bg-white px-3 py-1.5 rounded-xl text-xs font-bold">
-          🔄 Muat Ulang
-        </button>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="tambahGenerus()" class="neo-btn bg-[#4d7c5d] text-white px-3 py-1.5 rounded-xl text-xs font-bold">
+            + Tambah Generus
+          </button>
+          <button onclick="muatDataServer()" class="neo-btn bg-white px-3 py-1.5 rounded-xl text-xs font-bold">
+            Muat Ulang
+          </button>
+          <button onclick="keluarAkses()" class="neo-btn bg-white text-red-700 px-3 py-1.5 rounded-xl text-xs font-bold">
+            Keluar
+          </button>
+        </div>
       </div>
       <div id="albumGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- ==================== TAB 3: REKAP DATA ==================== -->
+    <!-- ==================== TAB 3: REKAP DESA & KELOMPOK ==================== -->
     <section id="tab-rekap" class="hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="font-extrabold text-xl">Rekap Data Generus</h2>
-          <p id="rekapCount" class="text-xs text-slate-600">Memuat data...</p>
+          <h2 class="font-extrabold text-xl">Rekap Generus</h2>
+          <p id="rekapSubtitle" class="text-xs text-slate-600">Tampilan Data</p>
         </div>
-        <button onclick="muatDataServer()" class="neo-btn bg-white px-3 py-1.5 rounded-xl text-xs font-bold">
-          🔄 Muat Ulang
-        </button>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="tambahGenerus()" class="neo-btn bg-[#4d7c5d] text-white px-3 py-1.5 rounded-xl text-xs font-bold">
+            + Tambah Generus
+          </button>
+          <button onclick="muatDataServer()" class="neo-btn bg-white px-3 py-1.5 rounded-xl text-xs font-bold">
+            Muat Ulang
+          </button>
+          <button onclick="keluarAkses()" class="neo-btn bg-white text-red-700 px-3 py-1.5 rounded-xl text-xs font-bold">
+            Keluar
+          </button>
+        </div>
       </div>
 
-      <div class="flex gap-2">
-        <select id="filterKelompok" onchange="renderRekap()" class="neo-input bg-white rounded-xl px-3 py-2 text-xs font-bold flex-1">
-          <option value="">Semua Kelompok</option>
-          <option value="Kertajaya">Kertajaya</option>
-          <option value="Ciburuy">Ciburuy</option>
-          <option value="Cikalong">Cikalong</option>
+      <!-- Filter Kelompok (hanya tampil jika akses = Desa) -->
+      <div id="filterKelompokWrap" class="neo-card bg-white rounded-2xl p-3 flex flex-col sm:flex-row gap-2 sm:items-center hidden">
+        <label class="text-xs font-extrabold whitespace-nowrap">Filter Kelompok:</label>
+        <select id="filterKelompok" onchange="simpanUIState(); renderRekap();" class="neo-input bg-white rounded-xl px-3 py-2 text-xs font-bold flex-1">
+          <option value="">Desa Kertamulya (Semua Kelompok)</option>
+          <option value="Kertajaya">Kelompok Kertajaya</option>
+          <option value="Ciburuy">Kelompok Ciburuy</option>
+          <option value="Cikalong">Kelompok Cikalong</option>
         </select>
-        <select id="filterJenjang" onchange="renderRekap()" class="neo-input bg-white rounded-xl px-3 py-2 text-xs font-bold flex-1">
-          <option value="">Semua Jenjang</option>
-          <option value="Pra Remaja">Pra Remaja</option>
-          <option value="Remaja">Remaja</option>
-          <option value="Usman">Usman</option>
-          <option value="Unik">Unik</option>
-        </select>
+      </div>
+
+      <!-- Sub-Tab Jenjang -->
+      <div class="flex flex-wrap gap-2" id="subTabJenjang">
+        <button type="button" onclick="pilihJenjang('')" data-jenjang="" class="neo-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white">Semua</button>
+        <button type="button" onclick="pilihJenjang('Pra Remaja')" data-jenjang="Pra Remaja" class="neo-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white">Pra Remaja</button>
+        <button type="button" onclick="pilihJenjang('Remaja')" data-jenjang="Remaja" class="neo-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white">Remaja</button>
+        <button type="button" onclick="pilihJenjang('Usman')" data-jenjang="Usman" class="neo-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white">Usman</button>
+        <button type="button" onclick="pilihJenjang('Unik')" data-jenjang="Unik" class="neo-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white">Unik</button>
+      </div>
+
+      <!-- Kartu Statistik Jumlah Total, Laki-laki, Perempuan -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="neo-card bg-[#d8eadc] rounded-2xl p-3 text-center">
+          <p class="text-[11px] font-bold text-slate-700 uppercase">Total</p>
+          <p id="statTotal" class="font-extrabold text-2xl">0</p>
+        </div>
+        <div class="neo-card bg-[#e0f2fe] rounded-2xl p-3 text-center">
+          <p class="text-[11px] font-bold text-slate-700 uppercase">Laki-laki</p>
+          <p id="statLaki" class="font-extrabold text-2xl">0</p>
+        </div>
+        <div class="neo-card bg-[#fce7f3] rounded-2xl p-3 text-center">
+          <p class="text-[11px] font-bold text-slate-700 uppercase">Perempuan</p>
+          <p id="statPerempuan" class="font-extrabold text-2xl">0</p>
+        </div>
       </div>
 
       <div id="rekapList" class="space-y-3"></div>
@@ -267,6 +341,9 @@
 
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwzQ4-_9fVFn11LXJwUmbS37qqeR9KPMIJnOW-BjDYOFK2kG_ytF7R_-XF_UiaAOBYSmg/exec';
+    const STORAGE_KEY_DRAFT = 'ppg_kertamulya_draft_v3';
+    const STORAGE_KEY_UI = 'ppg_kertamulya_ui_v3';
+    const STORAGE_KEY_AUTH = 'ppg_kertamulya_auth_v3';
 
     const OPSI_OLAHRAGA = [
       'Futsal', 'Bulu Tangkis', 'Basket', 'Voli', 'Lari / Jogging',
@@ -283,18 +360,22 @@
     ];
 
     let state = {
+      activeTab: 'form',
+      activePage: 1,
+      selectedJenjang: '',
       usia: '',
       jenjang: '',
       kelas: '',
       fotoBase64: '',
-      dataServer: []
+      dataServer: [],
+      auth: null
     };
 
     function renderCheckboxes(containerId, items, name) {
       const el = document.getElementById(containerId);
       el.innerHTML = items.map((item, idx) => `
         <div>
-          <input type="checkbox" id="${name}_${idx}" name="${name}" value="${item}" class="hidden chip-check" />
+          <input type="checkbox" id="${name}_${idx}" name="${name}" value="${item}" onchange="simpanDraft()" class="hidden chip-check" />
           <label for="${name}_${idx}" class="cursor-pointer inline-block border-2 border-slate-900 bg-white px-3 py-1.5 rounded-xl text-xs font-bold select-none">
             ${item}
           </label>
@@ -325,10 +406,114 @@
       }
     }
 
-    function switchTab(tab) {
+    function tambahGenerus() {
+      switchTab('form');
+      keHalaman1();
+    }
+
+    function hitungUsiaDariTanggal(tglVal) {
+      if (!tglVal) return '';
+      const lahir = new Date(tglVal);
+      if (isNaN(lahir.getTime())) return '';
+      const today = new Date();
+      let usia = today.getFullYear() - lahir.getFullYear();
+      const m = today.getMonth() - lahir.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < lahir.getDate())) usia--;
+      return usia;
+    }
+
+    function simpanUIState() {
+      const ui = {
+        activeTab: state.activeTab,
+        activePage: state.activePage,
+        selectedJenjang: state.selectedJenjang,
+        filterKelompok: document.getElementById('filterKelompok').value
+      };
+      localStorage.setItem(STORAGE_KEY_UI, JSON.stringify(ui));
+    }
+
+    function simpanDraft() {
+      const draft = {
+        nama: document.getElementById('nama').value,
+        jenisKelamin: document.getElementById('jenisKelamin').value,
+        kelompok: document.getElementById('kelompok').value,
+        tglLahir: document.getElementById('tglLahir').value,
+        kelasSekolah: document.getElementById('kelasSekolah').value,
+        waGenerus: document.getElementById('waGenerus').value,
+        waOrtu: document.getElementById('waOrtu').value,
+        hobiOlahraga: Array.from(document.querySelectorAll('input[name="hobiOlahraga"]:checked')).map(el => el.value),
+        hobiSeni: Array.from(document.querySelectorAll('input[name="hobiSeni"]:checked')).map(el => el.value),
+        keahlian: Array.from(document.querySelectorAll('input[name="keahlian"]:checked')).map(el => el.value),
+        lainnyaOlahraga: document.getElementById('lainnyaOlahraga').value,
+        lainnyaSeni: document.getElementById('lainnyaSeni').value,
+        lainnyaKeahlian: document.getElementById('lainnyaKeahlian').value
+      };
+      localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(draft));
+    }
+
+    function muatUlangState() {
+      const rawAuth = localStorage.getItem(STORAGE_KEY_AUTH);
+      if (rawAuth) {
+        try { state.auth = JSON.parse(rawAuth); } catch (e) {}
+      }
+
+      const rawDraft = localStorage.getItem(STORAGE_KEY_DRAFT);
+      if (rawDraft) {
+        try {
+          const d = JSON.parse(rawDraft);
+          if (d.nama) document.getElementById('nama').value = d.nama;
+          if (d.jenisKelamin) document.getElementById('jenisKelamin').value = d.jenisKelamin;
+          if (d.kelompok) document.getElementById('kelompok').value = d.kelompok;
+          if (d.tglLahir) document.getElementById('tglLahir').value = d.tglLahir;
+          if (d.kelasSekolah) document.getElementById('kelasSekolah').value = d.kelasSekolah;
+          if (d.waGenerus) document.getElementById('waGenerus').value = d.waGenerus;
+          if (d.waOrtu) document.getElementById('waOrtu').value = d.waOrtu;
+          if (d.lainnyaOlahraga) document.getElementById('lainnyaOlahraga').value = d.lainnyaOlahraga;
+          if (d.lainnyaSeni) document.getElementById('lainnyaSeni').value = d.lainnyaSeni;
+          if (d.lainnyaKeahlian) document.getElementById('lainnyaKeahlian').value = d.lainnyaKeahlian;
+
+          ['hobiOlahraga', 'hobiSeni', 'keahlian'].forEach(name => {
+            if (Array.isArray(d[name])) {
+              document.querySelectorAll(`input[name="${name}"]`).forEach(el => {
+                el.checked = d[name].includes(el.value);
+              });
+            }
+          });
+          if (d.tglLahir) hitungUsiaDanKelas();
+        } catch (e) {}
+      }
+
+      const rawUI = localStorage.getItem(STORAGE_KEY_UI);
+      if (rawUI) {
+        try {
+          const ui = JSON.parse(rawUI);
+          if (ui.filterKelompok) document.getElementById('filterKelompok').value = ui.filterKelompok;
+          state.selectedJenjang = ui.selectedJenjang || '';
+          updateSubTabUI();
+          if (ui.activePage === 2) keHalaman2(true);
+          if (ui.activeTab) switchTab(ui.activeTab, true);
+        } catch (e) {}
+      } else {
+        updateSubTabUI();
+      }
+    }
+
+    function resetDraft() {
+      localStorage.removeItem(STORAGE_KEY_DRAFT);
+      document.getElementById('biodataForm').reset();
+      state.fotoBase64 = '';
+      document.getElementById('fotoPreviewWrap').classList.add('hidden');
+      document.getElementById('usiaDisplay').value = '';
+      document.getElementById('jenjangDisplay').textContent = '-';
+      document.getElementById('kelasDisplay').textContent = '-';
+      showToast('Isian form dibersihkan.');
+    }
+
+    function switchTab(tab, skipSave = false) {
+      state.activeTab = tab;
       toggleMenu(false);
+
       ['form', 'album', 'rekap'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`nav-${t}`);
         if (t === tab) {
           btn.classList.add('bg-[#4d7c5d]', 'text-white');
@@ -338,19 +523,91 @@
           btn.classList.add('bg-white', 'text-slate-900');
         }
       });
-      if (tab === 'album' || tab === 'rekap') {
-        muatDataServer();
+
+      const perluPin = (tab === 'album' || tab === 'rekap');
+      if (perluPin && !state.auth) {
+        document.getElementById('tab-form').classList.add('hidden');
+        document.getElementById('tab-album').classList.add('hidden');
+        document.getElementById('tab-rekap').classList.add('hidden');
+        document.getElementById('tab-auth').classList.remove('hidden');
+      } else {
+        document.getElementById('tab-auth').classList.add('hidden');
+        document.getElementById('tab-form').classList.toggle('hidden', tab !== 'form');
+        document.getElementById('tab-album').classList.toggle('hidden', tab !== 'album');
+        document.getElementById('tab-rekap').classList.toggle('hidden', tab !== 'rekap');
+        if (perluPin && state.auth) muatDataServer();
       }
+
+      if (!skipSave) simpanUIState();
+    }
+
+    async function verifikasiPin() {
+      const akses = document.getElementById('authAkses').value;
+      const pin = document.getElementById('authPin').value.trim();
+      if (!pin) {
+        showToast('Masukkan PIN terlebih dahulu.', true);
+        return;
+      }
+
+      const btn = document.getElementById('btnLoginPin');
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa PIN...';
+
+      try {
+        const url = `${SCRIPT_URL}?akses=${encodeURIComponent(akses)}&pin=${encodeURIComponent(pin)}`;
+        const res = await fetch(url);
+        const json = await res.json();
+
+        if (json.status === 'sukses') {
+          state.auth = { akses, pin };
+          localStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(state.auth));
+          state.dataServer = Array.isArray(json.data) ? json.data : [];
+          document.getElementById('authPin').value = '';
+          showToast(`Berhasil masuk sebagai ${akses}.`);
+          switchTab(state.activeTab === 'form' ? 'rekap' : state.activeTab);
+        } else {
+          showToast(json.message || 'PIN salah.', true);
+        }
+      } catch (err) {
+        showToast('Gagal terhubung ke server.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk';
+      }
+    }
+
+    function keluarAkses() {
+      state.auth = null;
+      state.dataServer = [];
+      localStorage.removeItem(STORAGE_KEY_AUTH);
+      showToast('Anda telah keluar dari akses pengurus.');
+      switchTab(state.activeTab);
+    }
+
+    function pilihJenjang(jenjang) {
+      state.selectedJenjang = jenjang;
+      updateSubTabUI();
+      simpanUIState();
+      renderRekap();
+    }
+
+    function updateSubTabUI() {
+      document.querySelectorAll('#subTabJenjang button').forEach(btn => {
+        if (btn.dataset.jenjang === state.selectedJenjang) {
+          btn.classList.add('subtab-active');
+          btn.classList.remove('bg-white');
+        } else {
+          btn.classList.remove('subtab-active');
+          btn.classList.add('bg-white');
+        }
+      });
     }
 
     function hitungUsiaDanKelas() {
       const tglVal = document.getElementById('tglLahir').value;
       if (!tglVal) return;
-      const lahir = new Date(tglVal);
-      const today = new Date();
-      let usia = today.getFullYear() - lahir.getFullYear();
-      const m = today.getMonth() - lahir.getMonth();
-      if (m < 0 || (m === 0 && today.getDate() < lahir.getDate())) usia--;
+      const usia = hitungUsiaDariTanggal(tglVal);
+      if (usia === '') return;
 
       state.usia = usia;
       document.getElementById('usiaDisplay').value = `${usia} tahun`;
@@ -396,7 +653,6 @@
       document.getElementById('kelasDisplay').textContent = state.kelas;
     }
 
-    // Kompres foto otomatis agar ringan & cepat dikirim lewat HP
     function prosesFoto(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -425,33 +681,42 @@
       reader.readAsDataURL(file);
     }
 
-    function keHalaman2() {
-      const nama = document.getElementById('nama').value.trim();
-      const kelompok = document.getElementById('kelompok').value;
-      const tglLahir = document.getElementById('tglLahir').value;
-      const waGenerus = document.getElementById('waGenerus').value.trim();
-      const waOrtu = document.getElementById('waOrtu').value.trim();
+    function keHalaman2(skipValidation = false) {
+      if (!skipValidation) {
+        const nama = document.getElementById('nama').value.trim();
+        const jk = document.getElementById('jenisKelamin').value;
+        const kelompok = document.getElementById('kelompok').value;
+        const tglLahir = document.getElementById('tglLahir').value;
+        const waGenerus = document.getElementById('waGenerus').value.trim();
+        const waOrtu = document.getElementById('waOrtu').value.trim();
 
-      if (!nama || !kelompok || !tglLahir || !waGenerus || !waOrtu) {
-        showToast('Mohon lengkapi semua kolom wajib di Halaman 1.', true);
-        return;
+        if (!nama || !jk || !kelompok || !tglLahir || !waGenerus || !waOrtu) {
+          showToast('Mohon lengkapi semua kolom wajib di Halaman 1.', true);
+          return;
+        }
       }
+      state.activePage = 2;
       document.getElementById('page1').classList.add('hidden');
       document.getElementById('page2').classList.remove('hidden');
       document.getElementById('stepBadge1').classList.replace('bg-[#4d7c5d]', 'bg-white');
       document.getElementById('stepBadge1').classList.replace('text-white', 'text-slate-600');
       document.getElementById('stepBadge2').classList.replace('bg-white', 'bg-[#4d7c5d]');
       document.getElementById('stepBadge2').classList.replace('text-slate-600', 'text-white');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!skipValidation) {
+        simpanUIState();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     function keHalaman1() {
+      state.activePage = 1;
       document.getElementById('page2').classList.add('hidden');
       document.getElementById('page1').classList.remove('hidden');
       document.getElementById('stepBadge2').classList.replace('bg-[#4d7c5d]', 'bg-white');
       document.getElementById('stepBadge2').classList.replace('text-white', 'text-slate-600');
       document.getElementById('stepBadge1').classList.replace('bg-white', 'bg-[#4d7c5d]');
       document.getElementById('stepBadge1').classList.replace('text-slate-600', 'text-white');
+      simpanUIState();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -468,10 +733,11 @@
       e.preventDefault();
       const btn = document.getElementById('btnSubmit');
       btn.disabled = true;
-      btn.textContent = '⏳ Mengirim ke Google Sheets...';
+      btn.textContent = 'Mengirim ke Google Sheets...';
 
       const payload = {
         nama: document.getElementById('nama').value.trim(),
+        jenisKelamin: document.getElementById('jenisKelamin').value,
         kelompok: document.getElementById('kelompok').value,
         tglLahir: document.getElementById('tglLahir').value,
         usia: state.usia,
@@ -492,34 +758,36 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        showToast('✅ Data berhasil terkirim ke Google Sheets!');
-        document.getElementById('biodataForm').reset();
-        state.fotoBase64 = '';
-        document.getElementById('fotoPreviewWrap').classList.add('hidden');
-        document.getElementById('usiaDisplay').value = '';
-        document.getElementById('jenjangDisplay').textContent = '-';
-        document.getElementById('kelasDisplay').textContent = '-';
+        showToast('Data berhasil terkirim ke Google Sheets.');
+        resetDraft();
         keHalaman1();
       } catch (err) {
         showToast('Gagal mengirim data. Periksa koneksi internet.', true);
       } finally {
         btn.disabled = false;
-        btn.textContent = '💾 Simpan Data';
+        btn.textContent = 'Simpan Data';
       }
     });
 
     async function muatDataServer() {
+      if (!state.auth) return;
       const albumGrid = document.getElementById('albumGrid');
       const rekapList = document.getElementById('rekapList');
       albumGrid.innerHTML = '<p class="text-sm text-slate-600 col-span-full">Memuat album...</p>';
       rekapList.innerHTML = '<p class="text-sm text-slate-600">Memuat data...</p>';
 
       try {
-        const res = await fetch(SCRIPT_URL);
-        const data = await res.json();
-        state.dataServer = Array.isArray(data) ? data : [];
-        renderAlbum();
-        renderRekap();
+        const url = `${SCRIPT_URL}?akses=${encodeURIComponent(state.auth.akses)}&pin=${encodeURIComponent(state.auth.pin)}`;
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json.status === 'sukses') {
+          state.dataServer = Array.isArray(json.data) ? json.data : [];
+          renderAlbum();
+          renderRekap();
+        } else {
+          showToast('Sesi PIN berubah atau tidak valid. Silakan masuk ulang.', true);
+          keluarAkses();
+        }
       } catch (err) {
         albumGrid.innerHTML = '<p class="text-sm text-red-600 col-span-full">Gagal memuat data dari Google Sheets.</p>';
         rekapList.innerHTML = '<p class="text-sm text-red-600">Gagal memuat data dari Google Sheets.</p>';
@@ -528,60 +796,92 @@
 
     function renderAlbum() {
       const grid = document.getElementById('albumGrid');
+      const aksesLabel = state.auth && state.auth.akses === 'Desa' ? 'Desa Kertamulya' : `Kelompok ${state.auth ? state.auth.akses : ''}`;
+      document.getElementById('albumSubtitle').textContent = `Menampilkan profil Usman & Unik (${aksesLabel})`;
+
       const pranikah = state.dataServer.filter(d => d.jenjang === 'Usman' || d.jenjang === 'Unik');
       if (!pranikah.length) {
         grid.innerHTML = '<div class="neo-card bg-white rounded-2xl p-5 text-sm text-slate-600 col-span-full">Belum ada data Usman / Unik.</div>';
         return;
       }
-      grid.innerHTML = pranikah.map(d => `
-        <div class="neo-card bg-white rounded-2xl overflow-hidden flex flex-col">
-          <div class="h-48 bg-slate-200 border-b-2 border-slate-900 flex items-center justify-center overflow-hidden">
-            ${d.thumbUrl
-              ? `<img src="${d.thumbUrl}" alt="${d.nama}" class="w-full h-full object-cover" />`
-              : `<span class="text-xs font-bold text-slate-500">Tanpa Foto</span>`}
-          </div>
-          <div class="p-4 space-y-1.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="font-extrabold text-sm">${d.nama}</h3>
-              <span class="px-2 py-0.5 rounded-full border border-slate-900 bg-[#d8eadc] font-bold">${d.jenjang}</span>
+      grid.innerHTML = pranikah.map(d => {
+        const usiaSekarang = d.tglLahir ? hitungUsiaDariTanggal(d.tglLahir) : d.usia;
+        return `
+          <div class="neo-card bg-white rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-48 bg-slate-200 border-b-2 border-slate-900 flex items-center justify-center overflow-hidden">
+              ${d.thumbUrl
+                ? `<img src="${d.thumbUrl}" alt="${d.nama}" class="w-full h-full object-cover" />`
+                : `<span class="text-xs font-bold text-slate-500">Tanpa Foto</span>`}
             </div>
-            <p class="text-slate-600 font-semibold">${d.kelompok} • ${d.kelas} (${d.usia} thn)</p>
-            <p><strong>Olahraga:</strong> ${d.hobiOlahraga || '-'}</p>
-            <p><strong>Seni:</strong> ${d.hobiSeni || '-'}</p>
-            <p><strong>Keahlian:</strong> ${d.keahlian || '-'}</p>
+            <div class="p-4 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-extrabold text-sm">${d.nama}</h3>
+                <span class="px-2 py-0.5 rounded-full border border-slate-900 bg-[#d8eadc] font-bold">${d.jenjang}</span>
+              </div>
+              <p class="text-slate-600 font-semibold">${d.kelompok} • ${d.kelas} (${usiaSekarang} thn) • ${d.jenisKelamin || '-'}</p>
+              <p><strong>Olahraga:</strong> ${d.hobiOlahraga || '-'}</p>
+              <p><strong>Seni:</strong> ${d.hobiSeni || '-'}</p>
+              <p><strong>Keahlian:</strong> ${d.keahlian || '-'}</p>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function renderRekap() {
-      const fKel = document.getElementById('filterKelompok').value;
-      const fJen = document.getElementById('filterJenjang').value;
+      const isDesa = state.auth && state.auth.akses === 'Desa';
+      document.getElementById('filterKelompokWrap').classList.toggle('hidden', !isDesa);
+
+      const fKel = isDesa ? document.getElementById('filterKelompok').value : (state.auth ? state.auth.akses : '');
+      const fJen = state.selectedJenjang;
+
+      document.getElementById('rekapSubtitle').textContent =
+        (isDesa ? (fKel ? `Kelompok ${fKel}` : 'Desa Kertamulya (Semua Kelompok)') : `Kelompok ${fKel}`) +
+        (fJen ? ` • ${fJen}` : ' • Semua Jenjang');
+
       const filtered = state.dataServer.filter(d => {
-        if (fKel && d.kelompok !== fKel) return false;
+        if (isDesa && fKel && d.kelompok !== fKel) return false;
         if (fJen && d.jenjang !== fJen) return false;
         return true;
       });
-      document.getElementById('rekapCount').textContent = `Menampilkan ${filtered.length} dari ${state.dataServer.length} data`;
+
+      const total = filtered.length;
+      const laki = filtered.filter(d => d.jenisKelamin === 'Laki-laki').length;
+      const perempuan = filtered.filter(d => d.jenisKelamin === 'Perempuan').length;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statLaki').textContent = laki;
+      document.getElementById('statPerempuan').textContent = perempuan;
 
       const list = document.getElementById('rekapList');
       if (!filtered.length) {
         list.innerHTML = '<div class="neo-card bg-white rounded-2xl p-4 text-sm text-slate-600">Tidak ada data yang cocok.</div>';
         return;
       }
-      list.innerHTML = filtered.map(d => `
-        <div class="neo-card bg-white rounded-2xl p-4 text-xs space-y-1.5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-extrabold text-sm">${d.nama}</h3>
-            <span class="font-bold bg-[#d8eadc] border border-slate-900 px-2 py-0.5 rounded-full">${d.jenjang} • ${d.kelas}</span>
+
+      list.innerHTML = filtered.map(d => {
+        const usiaSekarang = d.tglLahir ? hitungUsiaDariTanggal(d.tglLahir) : d.usia;
+        return `
+          <div class="neo-card bg-white rounded-2xl p-4 text-xs space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-extrabold text-sm">${d.nama}</h3>
+              <div class="flex gap-1">
+                <span class="font-bold border border-slate-900 px-2 py-0.5 rounded-full ${d.jenisKelamin === 'Laki-laki' ? 'bg-[#e0f2fe]' : 'bg-[#fce7f3]'}">
+                  ${d.jenisKelamin === 'Laki-laki' ? 'L' : d.jenisKelamin === 'Perempuan' ? 'P' : '-'}
+                </span>
+                <span class="font-bold bg-[#d8eadc] border border-slate-900 px-2 py-0.5 rounded-full">${d.jenjang}</span>
+              </div>
+            </div>
+            <p class="text-slate-600 font-semibold">${d.kelompok} • ${d.kelas} (${usiaSekarang} thn) | WA: ${d.waGenerus}</p>
+            <p><strong>Olahraga:</strong> ${d.hobiOlahraga || '-'}</p>
+            <p><strong>Seni:</strong> ${d.hobiSeni || '-'}</p>
+            <p><strong>Keahlian:</strong> ${d.keahlian || '-'}</p>
           </div>
-          <p class="text-slate-600 font-semibold">${d.kelompok} | Usia: ${d.usia} thn | WA: ${d.waGenerus}</p>
-          <p><strong>Olahraga:</strong> ${d.hobiOlahraga || '-'}</p>
-          <p><strong>Seni:</strong> ${d.hobiSeni || '-'}</p>
-          <p><strong>Keahlian:</strong> ${d.keahlian || '-'}</p>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
+
+    muatUlangState();
   </script>
 </body>
 </html>
