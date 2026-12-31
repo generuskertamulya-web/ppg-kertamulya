@@ -143,7 +143,6 @@
             </div>
           </div>
 
-          <!-- Pilihan kelas sekolah jika di bawah 18 tahun -->
           <div id="kelasSekolahWrap" class="hidden bg-[#e7f2ea] border-2 border-slate-900 rounded-xl p-3.5">
             <label class="block text-sm font-bold mb-1">Kelas Sekolah Saat Ini *</label>
             <select id="kelasSekolah" onchange="hitungUsiaDanKelas(); simpanDraft();" class="neo-input w-full rounded-xl px-3.5 py-2 text-sm bg-white">
@@ -156,7 +155,6 @@
             </select>
           </div>
 
-          <!-- Hasil Jenjang & Kelas Otomatis -->
           <div class="grid grid-cols-2 gap-3 bg-[#f8faf8] border-2 border-slate-900 rounded-xl p-3.5">
             <div>
               <p class="text-xs font-bold text-slate-500 uppercase">Jenjang / Sebutan</p>
@@ -179,18 +177,15 @@
             </div>
           </div>
 
-          <!-- Upload Foto Khusus Pra Nikah (Usman & Unik) -->
-          <div id="fotoWrap" class="hidden bg-[#fff9e6] border-2 border-slate-900 rounded-xl p-4 space-y-2">
+          <!-- Upload Maksimal 3 Foto Khusus Usman & Unik -->
+          <div id="fotoWrap" class="hidden bg-[#fff9e6] border-2 border-slate-900 rounded-xl p-4 space-y-2.5">
             <div class="flex items-center justify-between">
-              <label class="block text-sm font-extrabold">Upload Foto Profil (Usman / Unik)</label>
-              <span class="text-[11px] font-bold bg-white border border-slate-900 px-2 py-0.5 rounded-full">Auto Kompres</span>
+              <label class="block text-sm font-extrabold">Upload Foto Profil (Maks. 3 Foto)</label>
+              <span class="text-[11px] font-bold bg-white border border-slate-900 px-2 py-0.5 rounded-full">Usman / Unik</span>
             </div>
-            <p class="text-xs text-slate-700">Foto akan tersimpan otomatis di Google Drive untuk Album Pra Nikah.</p>
-            <input type="file" id="fotoInput" accept="image/*" onchange="prosesFoto(event)" class="block w-full text-xs file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-2 file:border-slate-900 file:font-bold file:bg-white file:text-slate-900 hover:file:bg-slate-100" />
-            <div id="fotoPreviewWrap" class="hidden pt-2 flex items-center gap-3">
-              <img id="fotoPreview" src="" alt="Preview Foto" class="w-16 h-16 object-cover rounded-xl border-2 border-slate-900" />
-              <p id="fotoInfo" class="text-xs font-semibold text-emerald-800">Foto siap diunggah.</p>
-            </div>
+            <p class="text-xs text-slate-700">Pilih hingga 3 foto. Foto otomatis dikompres agar ringan dikirim ke Google Drive.</p>
+            <input type="file" id="fotoInput" accept="image/*" multiple onchange="prosesMultiFoto(event)" class="block w-full text-xs file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-2 file:border-slate-900 file:font-bold file:bg-white file:text-slate-900 hover:file:bg-slate-100" />
+            <div id="fotoPreviewGrid" class="grid grid-cols-3 gap-2 pt-1"></div>
           </div>
 
           <button type="button" onclick="keHalaman2()" class="neo-btn w-full bg-[#4d7c5d] text-white font-extrabold py-3 rounded-xl text-sm">
@@ -230,7 +225,7 @@
       </form>
     </section>
 
-    <!-- ==================== PANEL LOGIN PIN (DIPAKAI ALBUM & REKAP) ==================== -->
+    <!-- ==================== PANEL LOGIN PIN ==================== -->
     <section id="tab-auth" class="hidden">
       <div class="neo-card bg-white rounded-2xl p-6 space-y-4 max-w-md mx-auto">
         <h2 class="font-extrabold text-xl border-b-2 border-slate-900 pb-2">Akses Pengurus</h2>
@@ -273,6 +268,8 @@
           </button>
         </div>
       </div>
+      <!-- Input file tersembunyi untuk pengurus menambah foto -->
+      <input type="file" id="adminFotoInput" accept="image/*" class="hidden" onchange="prosesTambahFotoPengurus(event)" />
       <div id="albumGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
     </section>
 
@@ -296,7 +293,6 @@
         </div>
       </div>
 
-      <!-- Filter Kelompok (hanya tampil jika akses = Desa) -->
       <div id="filterKelompokWrap" class="neo-card bg-white rounded-2xl p-3 flex flex-col sm:flex-row gap-2 sm:items-center hidden">
         <label class="text-xs font-extrabold whitespace-nowrap">Filter Kelompok:</label>
         <select id="filterKelompok" onchange="simpanUIState(); renderRekap();" class="neo-input bg-white rounded-xl px-3 py-2 text-xs font-bold flex-1">
@@ -307,7 +303,6 @@
         </select>
       </div>
 
-      <!-- Sub-Tab Jenjang -->
       <div class="flex flex-wrap gap-2" id="subTabJenjang">
         <button type="button" onclick="pilihJenjang('')" data-jenjang="" class="neo-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white">Semua</button>
         <button type="button" onclick="pilihJenjang('Pra Remaja')" data-jenjang="Pra Remaja" class="neo-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white">Pra Remaja</button>
@@ -316,7 +311,6 @@
         <button type="button" onclick="pilihJenjang('Unik')" data-jenjang="Unik" class="neo-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white">Unik</button>
       </div>
 
-      <!-- Kartu Statistik Jumlah Total, Laki-laki, Perempuan -->
       <div class="grid grid-cols-3 gap-3">
         <div class="neo-card bg-[#d8eadc] rounded-2xl p-3 text-center">
           <p class="text-[11px] font-bold text-slate-700 uppercase">Total</p>
@@ -336,14 +330,25 @@
     </section>
   </main>
 
-  <!-- Notifikasi Toast -->
+  <!-- Modal Notifikasi Selesai Daftar -->
+  <div id="successModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden flex items-center justify-center p-4">
+    <div class="neo-card bg-white rounded-2xl p-6 max-w-sm w-full space-y-4 text-center">
+      <h3 class="font-extrabold text-xl text-[#365b42]">Data Tersimpan</h3>
+      <p id="successModalText" class="text-sm font-medium text-slate-800 leading-relaxed"></p>
+      <button type="button" onclick="tutupModalSukses()" class="neo-btn w-full bg-[#4d7c5d] text-white font-extrabold py-2.5 rounded-xl text-sm">
+        Selesai
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl border-2 border-slate-900 font-bold text-sm shadow-lg bg-slate-900 text-white text-center max-w-[90vw]"></div>
 
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwzQ4-_9fVFn11LXJwUmbS37qqeR9KPMIJnOW-BjDYOFK2kG_ytF7R_-XF_UiaAOBYSmg/exec';
-    const STORAGE_KEY_DRAFT = 'ppg_kertamulya_draft_v3';
-    const STORAGE_KEY_UI = 'ppg_kertamulya_ui_v3';
-    const STORAGE_KEY_AUTH = 'ppg_kertamulya_auth_v3';
+    const STORAGE_KEY_DRAFT = 'ppg_kertamulya_draft_v4';
+    const STORAGE_KEY_UI = 'ppg_kertamulya_ui_v4';
+    const STORAGE_KEY_AUTH = 'ppg_kertamulya_auth_v4';
 
     const OPSI_OLAHRAGA = [
       'Futsal', 'Bulu Tangkis', 'Basket', 'Voli', 'Lari / Jogging',
@@ -366,9 +371,10 @@
       usia: '',
       jenjang: '',
       kelas: '',
-      fotoBase64: '',
+      fotosBase64: [], // maksimal 3 foto
       dataServer: [],
-      auth: null
+      auth: null,
+      targetRowIndexForPhoto: null
     };
 
     function renderCheckboxes(containerId, items, name) {
@@ -394,16 +400,22 @@
       setTimeout(() => t.classList.add('hidden'), 3500);
     }
 
+    function tampilkanModalSukses(jenisKelamin) {
+      const isPerempuan = jenisKelamin === 'Perempuan';
+      const doa = isPerempuan ? 'killahu khoiro' : 'kaullohu khoiro';
+      const panggilan = isPerempuan ? 'mba' : 'mas';
+      document.getElementById('successModalText').textContent =
+        `Alhamdulillah jaza ${doa} semoga data yang ${panggilan} berikan bisa bermanfaat guna pendataan PPG desa kertamulya.`;
+      document.getElementById('successModal').classList.remove('hidden');
+    }
+
+    function tutupModalSukses() {
+      document.getElementById('successModal').classList.add('hidden');
+    }
+
     function toggleMenu(open) {
-      const menu = document.getElementById('sideMenu');
-      const ov = document.getElementById('menuOverlay');
-      if (open) {
-        menu.classList.remove('-translate-x-full');
-        ov.classList.remove('hidden');
-      } else {
-        menu.classList.add('-translate-x-full');
-        ov.classList.add('hidden');
-      }
+      document.getElementById('sideMenu').classList.toggle('-translate-x-full', !open);
+      document.getElementById('menuOverlay').classList.toggle('hidden', !open);
     }
 
     function tambahGenerus() {
@@ -422,18 +434,72 @@
       return usia;
     }
 
+    function kompresFileKeBase64(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            const maxWidth = 800;
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function prosesMultiFoto(event) {
+      const files = Array.from(event.target.files || []);
+      const sisaSlot = 3 - state.fotosBase64.length;
+      if (sisaSlot <= 0) {
+        showToast('Maksimal 3 foto.', true);
+        event.target.value = '';
+        return;
+      }
+      const terpilih = files.slice(0, sisaSlot);
+      for (const f of terpilih) {
+        const b64 = await kompresFileKeBase64(f);
+        state.fotosBase64.push(b64);
+      }
+      event.target.value = '';
+      renderPreviewFotoForm();
+    }
+
+    function hapusFotoForm(index) {
+      state.fotosBase64.splice(index, 1);
+      renderPreviewFotoForm();
+    }
+
+    function renderPreviewFotoForm() {
+      const grid = document.getElementById('fotoPreviewGrid');
+      grid.innerHTML = state.fotosBase64.map((src, idx) => `
+        <div class="relative border-2 border-slate-900 rounded-xl overflow-hidden bg-white">
+          <img src="${src}" class="w-full h-24 object-cover" />
+          <button type="button" onclick="hapusFotoForm(${idx})" class="absolute top-1 right-1 bg-red-600 text-white border border-slate-900 rounded-md px-1.5 py-0.5 text-[10px] font-bold">
+            Hapus
+          </button>
+        </div>
+      `).join('');
+    }
+
     function simpanUIState() {
-      const ui = {
+      localStorage.setItem(STORAGE_KEY_UI, JSON.stringify({
         activeTab: state.activeTab,
         activePage: state.activePage,
         selectedJenjang: state.selectedJenjang,
         filterKelompok: document.getElementById('filterKelompok').value
-      };
-      localStorage.setItem(STORAGE_KEY_UI, JSON.stringify(ui));
+      }));
     }
 
     function simpanDraft() {
-      const draft = {
+      localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify({
         nama: document.getElementById('nama').value,
         jenisKelamin: document.getElementById('jenisKelamin').value,
         kelompok: document.getElementById('kelompok').value,
@@ -447,15 +513,12 @@
         lainnyaOlahraga: document.getElementById('lainnyaOlahraga').value,
         lainnyaSeni: document.getElementById('lainnyaSeni').value,
         lainnyaKeahlian: document.getElementById('lainnyaKeahlian').value
-      };
-      localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(draft));
+      }));
     }
 
     function muatUlangState() {
       const rawAuth = localStorage.getItem(STORAGE_KEY_AUTH);
-      if (rawAuth) {
-        try { state.auth = JSON.parse(rawAuth); } catch (e) {}
-      }
+      if (rawAuth) { try { state.auth = JSON.parse(rawAuth); } catch (e) {} }
 
       const rawDraft = localStorage.getItem(STORAGE_KEY_DRAFT);
       if (rawDraft) {
@@ -471,7 +534,6 @@
           if (d.lainnyaOlahraga) document.getElementById('lainnyaOlahraga').value = d.lainnyaOlahraga;
           if (d.lainnyaSeni) document.getElementById('lainnyaSeni').value = d.lainnyaSeni;
           if (d.lainnyaKeahlian) document.getElementById('lainnyaKeahlian').value = d.lainnyaKeahlian;
-
           ['hobiOlahraga', 'hobiSeni', 'keahlian'].forEach(name => {
             if (Array.isArray(d[name])) {
               document.querySelectorAll(`input[name="${name}"]`).forEach(el => {
@@ -501,27 +563,22 @@
     function resetDraft() {
       localStorage.removeItem(STORAGE_KEY_DRAFT);
       document.getElementById('biodataForm').reset();
-      state.fotoBase64 = '';
-      document.getElementById('fotoPreviewWrap').classList.add('hidden');
+      state.fotosBase64 = [];
+      renderPreviewFotoForm();
       document.getElementById('usiaDisplay').value = '';
       document.getElementById('jenjangDisplay').textContent = '-';
       document.getElementById('kelasDisplay').textContent = '-';
-      showToast('Isian form dibersihkan.');
     }
 
     function switchTab(tab, skipSave = false) {
       state.activeTab = tab;
       toggleMenu(false);
-
       ['form', 'album', 'rekap'].forEach(t => {
         const btn = document.getElementById(`nav-${t}`);
-        if (t === tab) {
-          btn.classList.add('bg-[#4d7c5d]', 'text-white');
-          btn.classList.remove('bg-white', 'text-slate-900');
-        } else {
-          btn.classList.remove('bg-[#4d7c5d]', 'text-white');
-          btn.classList.add('bg-white', 'text-slate-900');
-        }
+        btn.classList.toggle('bg-[#4d7c5d]', t === tab);
+        btn.classList.toggle('text-white', t === tab);
+        btn.classList.toggle('bg-white', t !== tab);
+        btn.classList.toggle('text-slate-900', t !== tab);
       });
 
       const perluPin = (tab === 'album' || tab === 'rekap');
@@ -537,27 +594,19 @@
         document.getElementById('tab-rekap').classList.toggle('hidden', tab !== 'rekap');
         if (perluPin && state.auth) muatDataServer();
       }
-
       if (!skipSave) simpanUIState();
     }
 
     async function verifikasiPin() {
       const akses = document.getElementById('authAkses').value;
       const pin = document.getElementById('authPin').value.trim();
-      if (!pin) {
-        showToast('Masukkan PIN terlebih dahulu.', true);
-        return;
-      }
+      if (!pin) { showToast('Masukkan PIN terlebih dahulu.', true); return; }
 
       const btn = document.getElementById('btnLoginPin');
-      btn.disabled = true;
-      btn.textContent = 'Memeriksa PIN...';
-
+      btn.disabled = true; btn.textContent = 'Memeriksa PIN...';
       try {
-        const url = `${SCRIPT_URL}?akses=${encodeURIComponent(akses)}&pin=${encodeURIComponent(pin)}`;
-        const res = await fetch(url);
+        const res = await fetch(`${SCRIPT_URL}?akses=${encodeURIComponent(akses)}&pin=${encodeURIComponent(pin)}`);
         const json = await res.json();
-
         if (json.status === 'sukses') {
           state.auth = { akses, pin };
           localStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(state.auth));
@@ -571,14 +620,12 @@
       } catch (err) {
         showToast('Gagal terhubung ke server.', true);
       } finally {
-        btn.disabled = false;
-        btn.textContent = 'Masuk';
+        btn.disabled = false; btn.textContent = 'Masuk';
       }
     }
 
     function keluarAkses() {
-      state.auth = null;
-      state.dataServer = [];
+      state.auth = null; state.dataServer = [];
       localStorage.removeItem(STORAGE_KEY_AUTH);
       showToast('Anda telah keluar dari akses pengurus.');
       switchTab(state.activeTab);
@@ -586,20 +633,13 @@
 
     function pilihJenjang(jenjang) {
       state.selectedJenjang = jenjang;
-      updateSubTabUI();
-      simpanUIState();
-      renderRekap();
+      updateSubTabUI(); simpanUIState(); renderRekap();
     }
 
     function updateSubTabUI() {
       document.querySelectorAll('#subTabJenjang button').forEach(btn => {
-        if (btn.dataset.jenjang === state.selectedJenjang) {
-          btn.classList.add('subtab-active');
-          btn.classList.remove('bg-white');
-        } else {
-          btn.classList.remove('subtab-active');
-          btn.classList.add('bg-white');
-        }
+        btn.classList.toggle('subtab-active', btn.dataset.jenjang === state.selectedJenjang);
+        btn.classList.toggle('bg-white', btn.dataset.jenjang !== state.selectedJenjang);
       });
     }
 
@@ -611,86 +651,32 @@
 
       state.usia = usia;
       document.getElementById('usiaDisplay').value = `${usia} tahun`;
-
       const wrapSekolah = document.getElementById('kelasSekolahWrap');
       const wrapFoto = document.getElementById('fotoWrap');
 
-      if (usia >= 24) {
-        state.jenjang = 'Unik';
-        state.kelas = 'Pra Nikah 4';
-        wrapSekolah.classList.add('hidden');
-        wrapFoto.classList.remove('hidden');
-      } else if (usia >= 22) {
-        state.jenjang = 'Unik';
-        state.kelas = 'Pra Nikah 3';
-        wrapSekolah.classList.add('hidden');
-        wrapFoto.classList.remove('hidden');
-      } else if (usia >= 20) {
-        state.jenjang = 'Usman';
-        state.kelas = 'Pra Nikah 2';
-        wrapSekolah.classList.add('hidden');
-        wrapFoto.classList.remove('hidden');
-      } else if (usia >= 18) {
-        state.jenjang = 'Usman';
-        state.kelas = 'Pra Nikah 1';
-        wrapSekolah.classList.add('hidden');
-        wrapFoto.classList.remove('hidden');
-      } else {
+      if (usia >= 24) { state.jenjang = 'Unik'; state.kelas = 'Pra Nikah 4'; wrapSekolah.classList.add('hidden'); wrapFoto.classList.remove('hidden'); }
+      else if (usia >= 22) { state.jenjang = 'Unik'; state.kelas = 'Pra Nikah 3'; wrapSekolah.classList.add('hidden'); wrapFoto.classList.remove('hidden'); }
+      else if (usia >= 20) { state.jenjang = 'Usman'; state.kelas = 'Pra Nikah 2'; wrapSekolah.classList.add('hidden'); wrapFoto.classList.remove('hidden'); }
+      else if (usia >= 18) { state.jenjang = 'Usman'; state.kelas = 'Pra Nikah 1'; wrapSekolah.classList.add('hidden'); wrapFoto.classList.remove('hidden'); }
+      else {
         wrapSekolah.classList.remove('hidden');
         wrapFoto.classList.add('hidden');
-        state.fotoBase64 = '';
+        state.fotosBase64 = [];
+        renderPreviewFotoForm();
         const kls = document.getElementById('kelasSekolah').value;
-        if (kls.startsWith('SMP')) {
-          state.jenjang = 'Pra Remaja';
-          state.kelas = kls;
-        } else {
-          state.jenjang = 'Remaja';
-          state.kelas = kls;
-        }
+        state.jenjang = kls.startsWith('SMP') ? 'Pra Remaja' : 'Remaja';
+        state.kelas = kls;
       }
 
       document.getElementById('jenjangDisplay').textContent = state.jenjang;
       document.getElementById('kelasDisplay').textContent = state.kelas;
     }
 
-    function prosesFoto(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = new Image();
-        img.onload = function () {
-          const maxWidth = 800;
-          const scale = Math.min(1, maxWidth / img.width);
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-          const compressed = canvas.toDataURL('image/jpeg', 0.78);
-          state.fotoBase64 = compressed;
-
-          document.getElementById('fotoPreview').src = compressed;
-          document.getElementById('fotoPreviewWrap').classList.remove('hidden');
-          const kb = Math.round((compressed.length * 3 / 4) / 1024);
-          document.getElementById('fotoInfo').textContent = `Foto siap dikirim (~${kb} KB).`;
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
     function keHalaman2(skipValidation = false) {
       if (!skipValidation) {
-        const nama = document.getElementById('nama').value.trim();
-        const jk = document.getElementById('jenisKelamin').value;
-        const kelompok = document.getElementById('kelompok').value;
-        const tglLahir = document.getElementById('tglLahir').value;
-        const waGenerus = document.getElementById('waGenerus').value.trim();
-        const waOrtu = document.getElementById('waOrtu').value.trim();
-
-        if (!nama || !jk || !kelompok || !tglLahir || !waGenerus || !waOrtu) {
+        if (!document.getElementById('nama').value.trim() || !document.getElementById('jenisKelamin').value ||
+            !document.getElementById('kelompok').value || !document.getElementById('tglLahir').value ||
+            !document.getElementById('waGenerus').value.trim() || !document.getElementById('waOrtu').value.trim()) {
           showToast('Mohon lengkapi semua kolom wajib di Halaman 1.', true);
           return;
         }
@@ -702,10 +688,7 @@
       document.getElementById('stepBadge1').classList.replace('text-white', 'text-slate-600');
       document.getElementById('stepBadge2').classList.replace('bg-white', 'bg-[#4d7c5d]');
       document.getElementById('stepBadge2').classList.replace('text-slate-600', 'text-white');
-      if (!skipValidation) {
-        simpanUIState();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      if (!skipValidation) { simpanUIState(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     }
 
     function keHalaman1() {
@@ -716,28 +699,26 @@
       document.getElementById('stepBadge2').classList.replace('text-white', 'text-slate-600');
       document.getElementById('stepBadge1').classList.replace('bg-white', 'bg-[#4d7c5d]');
       document.getElementById('stepBadge1').classList.replace('text-slate-600', 'text-white');
-      simpanUIState();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      simpanUIState(); window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function ambilChecklist(name, lainnyaId) {
       const checked = Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value);
       const lainnya = document.getElementById(lainnyaId).value.trim();
-      if (lainnya) {
-        lainnya.split(',').map(s => s.trim()).filter(Boolean).forEach(s => checked.push(s));
-      }
+      if (lainnya) lainnya.split(',').map(s => s.trim()).filter(Boolean).forEach(s => checked.push(s));
       return checked;
     }
 
     document.getElementById('biodataForm').addEventListener('submit', async function (e) {
       e.preventDefault();
       const btn = document.getElementById('btnSubmit');
-      btn.disabled = true;
-      btn.textContent = 'Mengirim ke Google Sheets...';
+      const jk = document.getElementById('jenisKelamin').value;
+      btn.disabled = true; btn.textContent = 'Mengirim data...';
 
       const payload = {
+        action: 'create',
         nama: document.getElementById('nama').value.trim(),
-        jenisKelamin: document.getElementById('jenisKelamin').value,
+        jenisKelamin: jk,
         kelompok: document.getElementById('kelompok').value,
         tglLahir: document.getElementById('tglLahir').value,
         usia: state.usia,
@@ -748,7 +729,7 @@
         hobiOlahraga: ambilChecklist('hobiOlahraga', 'lainnyaOlahraga'),
         hobiSeni: ambilChecklist('hobiSeni', 'lainnyaSeni'),
         keahlian: ambilChecklist('keahlian', 'lainnyaKeahlian'),
-        fotoBase64: state.fotoBase64
+        fotosBase64: state.fotosBase64
       };
 
       try {
@@ -758,27 +739,23 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        showToast('Data berhasil terkirim ke Google Sheets.');
         resetDraft();
         keHalaman1();
+        tampilkanModalSukses(jk);
       } catch (err) {
         showToast('Gagal mengirim data. Periksa koneksi internet.', true);
       } finally {
-        btn.disabled = false;
-        btn.textContent = 'Simpan Data';
+        btn.disabled = false; btn.textContent = 'Simpan Data';
       }
     });
 
     async function muatDataServer() {
       if (!state.auth) return;
-      const albumGrid = document.getElementById('albumGrid');
-      const rekapList = document.getElementById('rekapList');
-      albumGrid.innerHTML = '<p class="text-sm text-slate-600 col-span-full">Memuat album...</p>';
-      rekapList.innerHTML = '<p class="text-sm text-slate-600">Memuat data...</p>';
+      document.getElementById('albumGrid').innerHTML = '<p class="text-sm text-slate-600 col-span-full">Memuat album...</p>';
+      document.getElementById('rekapList').innerHTML = '<p class="text-sm text-slate-600">Memuat data...</p>';
 
       try {
-        const url = `${SCRIPT_URL}?akses=${encodeURIComponent(state.auth.akses)}&pin=${encodeURIComponent(state.auth.pin)}`;
-        const res = await fetch(url);
+        const res = await fetch(`${SCRIPT_URL}?akses=${encodeURIComponent(state.auth.akses)}&pin=${encodeURIComponent(state.auth.pin)}`);
         const json = await res.json();
         if (json.status === 'sukses') {
           state.dataServer = Array.isArray(json.data) ? json.data : [];
@@ -789,8 +766,68 @@
           keluarAkses();
         }
       } catch (err) {
-        albumGrid.innerHTML = '<p class="text-sm text-red-600 col-span-full">Gagal memuat data dari Google Sheets.</p>';
-        rekapList.innerHTML = '<p class="text-sm text-red-600">Gagal memuat data dari Google Sheets.</p>';
+        document.getElementById('albumGrid').innerHTML = '<p class="text-sm text-red-600 col-span-full">Gagal memuat data.</p>';
+        document.getElementById('rekapList').innerHTML = '<p class="text-sm text-red-600">Gagal memuat data.</p>';
+      }
+    }
+
+    // Pengurus: Tambah Foto ke Generus
+    function bukaUploadFotoPengurus(rowIndex) {
+      state.targetRowIndexForPhoto = rowIndex;
+      document.getElementById('adminFotoInput').click();
+    }
+
+    async function prosesTambahFotoPengurus(event) {
+      const file = event.target.files[0];
+      const rowIndex = state.targetRowIndexForPhoto;
+      if (!file || !rowIndex || !state.auth) return;
+
+      showToast('Mengunggah foto...');
+      const b64 = await kompresFileKeBase64(file);
+      event.target.value = '';
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'addPhoto',
+            akses: state.auth.akses,
+            pin: state.auth.pin,
+            rowIndex: rowIndex,
+            fotosBase64: [b64]
+          })
+        });
+        showToast('Foto ditambahkan. Memuat ulang...');
+        setTimeout(() => muatDataServer(), 1500);
+      } catch (err) {
+        showToast('Gagal mengunggah foto.', true);
+      }
+    }
+
+    // Pengurus: Hapus 1 Foto dari Generus
+    async function hapusFotoPengurus(rowIndex, photoIndex) {
+      if (!state.auth) return;
+      if (!confirm('Hapus foto ini dari album?')) return;
+      showToast('Menghapus foto...');
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'deletePhoto',
+            akses: state.auth.akses,
+            pin: state.auth.pin,
+            rowIndex: rowIndex,
+            photoIndex: photoIndex
+          })
+        });
+        showToast('Foto dihapus. Memuat ulang...');
+        setTimeout(() => muatDataServer(), 1200);
+      } catch (err) {
+        showToast('Gagal menghapus foto.', true);
       }
     }
 
@@ -804,16 +841,27 @@
         grid.innerHTML = '<div class="neo-card bg-white rounded-2xl p-5 text-sm text-slate-600 col-span-full">Belum ada data Usman / Unik.</div>';
         return;
       }
+
       grid.innerHTML = pranikah.map(d => {
         const usiaSekarang = d.tglLahir ? hitungUsiaDariTanggal(d.tglLahir) : d.usia;
+        const fotos = Array.isArray(d.thumbUrls) ? d.thumbUrls : (d.thumbUrl ? [d.thumbUrl] : []);
+        const galeriHtml = fotos.length
+          ? `<div class="grid grid-cols-3 gap-1.5 p-2 bg-slate-100 border-b-2 border-slate-900">
+              ${fotos.map((url, idx) => `
+                <div class="relative rounded-lg overflow-hidden border border-slate-900 bg-white">
+                  <img src="${url}" alt="${d.nama}" class="w-full h-24 object-cover" />
+                  <button type="button" onclick="hapusFotoPengurus(${d.rowIndex}, ${idx})" class="absolute top-0.5 right-0.5 bg-red-600 text-white text-[9px] font-bold px-1 rounded">
+                    ✕
+                  </button>
+                </div>
+              `).join('')}
+            </div>`
+          : `<div class="h-24 bg-slate-100 border-b-2 border-slate-900 flex items-center justify-center text-xs font-bold text-slate-500">Belum ada foto</div>`;
+
         return `
           <div class="neo-card bg-white rounded-2xl overflow-hidden flex flex-col">
-            <div class="h-48 bg-slate-200 border-b-2 border-slate-900 flex items-center justify-center overflow-hidden">
-              ${d.thumbUrl
-                ? `<img src="${d.thumbUrl}" alt="${d.nama}" class="w-full h-full object-cover" />`
-                : `<span class="text-xs font-bold text-slate-500">Tanpa Foto</span>`}
-            </div>
-            <div class="p-4 space-y-1.5 text-xs">
+            ${galeriHtml}
+            <div class="p-4 space-y-1.5 text-xs flex-1 flex flex-col">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="font-extrabold text-sm">${d.nama}</h3>
                 <span class="px-2 py-0.5 rounded-full border border-slate-900 bg-[#d8eadc] font-bold">${d.jenjang}</span>
@@ -822,6 +870,10 @@
               <p><strong>Olahraga:</strong> ${d.hobiOlahraga || '-'}</p>
               <p><strong>Seni:</strong> ${d.hobiSeni || '-'}</p>
               <p><strong>Keahlian:</strong> ${d.keahlian || '-'}</p>
+              ${fotos.length < 3 ? `
+                <button type="button" onclick="bukaUploadFotoPengurus(${d.rowIndex})" class="neo-btn mt-2 w-full bg-[#e7f2ea] text-slate-900 font-bold py-1.5 rounded-lg text-[11px]">
+                  + Tambah Foto (${fotos.length}/3)
+                </button>` : `<p class="text-[10px] text-slate-500 font-semibold pt-1">Batas maksimal 3 foto tercapai.</p>`}
             </div>
           </div>
         `;
@@ -845,13 +897,9 @@
         return true;
       });
 
-      const total = filtered.length;
-      const laki = filtered.filter(d => d.jenisKelamin === 'Laki-laki').length;
-      const perempuan = filtered.filter(d => d.jenisKelamin === 'Perempuan').length;
-
-      document.getElementById('statTotal').textContent = total;
-      document.getElementById('statLaki').textContent = laki;
-      document.getElementById('statPerempuan').textContent = perempuan;
+      document.getElementById('statTotal').textContent = filtered.length;
+      document.getElementById('statLaki').textContent = filtered.filter(d => d.jenisKelamin === 'Laki-laki').length;
+      document.getElementById('statPerempuan').textContent = filtered.filter(d => d.jenisKelamin === 'Perempuan').length;
 
       const list = document.getElementById('rekapList');
       if (!filtered.length) {
