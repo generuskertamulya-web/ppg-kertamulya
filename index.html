@@ -40,6 +40,39 @@
       background-color: #1e293b;
       color: #ffffff;
     }
+
+    /* Aturan Khusus Cetak / Download PDF Album Pra Nikah */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+      }
+      header, aside, #menuOverlay, #toast, #lightboxModal, #successModal,
+      #tab-form, #tab-auth, #tab-rekap, .no-print {
+        display: none !important;
+      }
+      #tab-album {
+        display: block !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      #albumGrid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+      }
+      .neo-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1.5px solid #1e293b !important;
+      }
+      a {
+        text-decoration: none !important;
+        color: #1e293b !important;
+      }
+    }
   </style>
 </head>
 <body class="text-slate-900 min-h-screen flex flex-col">
@@ -256,7 +289,10 @@
           <h2 class="font-extrabold text-xl">Album Usman &amp; Unik</h2>
           <p id="albumSubtitle" class="text-xs text-slate-600">Daftar profil &amp; foto khusus usia Pra Nikah.</p>
         </div>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2 no-print">
+          <button onclick="downloadPdfPraNikah()" class="neo-btn bg-[#1e293b] text-white px-3 py-1.5 rounded-xl text-xs font-bold">
+            Download PDF
+          </button>
           <button onclick="tambahGenerus()" class="neo-btn bg-[#4d7c5d] text-white px-3 py-1.5 rounded-xl text-xs font-bold">
             + Tambah Generus
           </button>
@@ -269,7 +305,7 @@
         </div>
       </div>
       <!-- Input file tersembunyi untuk pengurus menambah foto -->
-      <input type="file" id="adminFotoInput" accept="image/*" class="hidden" onchange="prosesTambahFotoPengurus(event)" />
+      <input type="file" id="adminFotoInput" accept="image/*" class="hidden no-print" onchange="prosesTambahFotoPengurus(event)" />
       <div id="albumGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
     </section>
 
@@ -384,6 +420,16 @@
       auth: null,
       targetRowIndexForPhoto: null
     };
+
+    function downloadPdfPraNikah() {
+      const pranikah = state.dataServer.filter(d => d.jenjang === 'Usman' || d.jenjang === 'Unik');
+      if (!pranikah.length) {
+        showToast('Belum ada data Usman / Unik untuk diunduh.', true);
+        return;
+      }
+      showToast('Membuka tampilan Simpan ke PDF...');
+      setTimeout(() => window.print(), 250);
+    }
 
     function bukaLightbox(url) {
       if (!url) return;
@@ -881,7 +927,7 @@
               ${fotos.map((url, idx) => `
                 <div class="relative rounded-lg overflow-hidden border border-slate-900 bg-white">
                   <img src="${url}" alt="${d.nama}" onclick="bukaLightbox('${url}')" class="w-full h-24 object-cover cursor-pointer" />
-                  <button type="button" onclick="hapusFotoPengurus(${d.rowIndex}, ${idx})" class="absolute top-0.5 right-0.5 bg-red-600 text-white text-[9px] font-bold px-1 rounded">
+                  <button type="button" onclick="hapusFotoPengurus(${d.rowIndex}, ${idx})" class="no-print absolute top-0.5 right-0.5 bg-red-600 text-white text-[9px] font-bold px-1 rounded">
                     ✕
                   </button>
                 </div>
@@ -905,9 +951,9 @@
               <p><strong>Seni:</strong> ${d.hobiSeni || '-'}</p>
               <p><strong>Keahlian:</strong> ${d.keahlian || '-'}</p>
               ${fotos.length < 3 ? `
-                <button type="button" onclick="bukaUploadFotoPengurus(${d.rowIndex})" class="neo-btn mt-2 w-full bg-[#e7f2ea] text-slate-900 font-bold py-1.5 rounded-lg text-[11px]">
+                <button type="button" onclick="bukaUploadFotoPengurus(${d.rowIndex})" class="no-print neo-btn mt-2 w-full bg-[#e7f2ea] text-slate-900 font-bold py-1.5 rounded-lg text-[11px]">
                   + Tambah Foto (${fotos.length}/3)
-                </button>` : `<p class="text-[10px] text-slate-500 font-semibold pt-1">Batas maksimal 3 foto tercapai.</p>`}
+                </button>` : `<p class="no-print text-[10px] text-slate-500 font-semibold pt-1">Batas maksimal 3 foto tercapai.</p>`}
             </div>
           </div>
         `;
